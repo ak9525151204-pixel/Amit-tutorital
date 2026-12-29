@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amit Tutorial (ARA) | Online Service Center, Sarkari Result, Forms &amp; Study Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Banner Header -->
+    <header class="site-header">
+      <div class="brand-group">
+        <div class="brand-logo" id="brandLogo">AT</div>
+        <div class="brand-text">
+          <h1 id="siteName">AMIT TUTORIAL</h1>
+          <p class="tagline" id="siteTagline">Online Service Center • Sarkari Result • Forms &amp; Study Portal</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="live-clock" id="liveClock">Loading date &amp; time...</div>
+        <div class="header-btn-row">
+          <button type="button" class="btn btn-gold admin-only" id="openManagerBtn">+ Paste / Manage Links</button>
+          <button type="button" class="btn btn-outline-light guest-only" id="adminLoginHeaderBtn">Admin Login</button>
+          <button type="button" class="btn btn-outline-light admin-only" id="adminLogoutBtn">Admin Logout</button>
+          <button type="button" class="btn btn-outline-light" id="printPageBtn">Print Link Sheet</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Active Strip -->
+    <div class="admin-banner admin-only" id="adminBanner">
+      <span>Admin Mode Active — Only you can add, edit, paste, or delete links.</span>
+      <button type="button" class="btn btn-primary btn-sm" id="bannerManageBtn">Open Link Manager</button>
+    </div>
+
+    <!-- Classic Black Horizontal Navigation -->
+    <nav class="main-nav" aria-label="Main Navigation">
+      <a href="#top" class="active">Home</a>
+      <a href="#sec-onlineCenter">Online Center</a>
+      <a href="#sec-latestJobs">Latest Jobs</a>
+      <a href="#sec-admitCard">Admit Card</a>
+      <a href="#sec-results">Results</a>
+      <a href="#sec-tutorials">Amit Tutorial</a>
+      <a href="#sec-importantLinks">Important Portals</a>
+      <button type="button" class="admin-only" id="navManageBtn">Paste Links</button>
+    </nav>
+
+    <!-- Breaking Updates Ticker -->
+    <div class="ticker-bar" id="top">
+      <span class="ticker-label">Live Updates</span>
+      <div class="ticker-track-wrap">
+        <span class="ticker-track" id="tickerText"></span>
+      </div>
+    </div>
+
+    <main class="content-container">
+      <!-- Search & Quick Filter Bar -->
+      <section class="search-toolbar" aria-label="Search and filter links">
+        <div class="search-box-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search any service, link, form, result or tutorial (e.g. PAN, Aadhar, SSC, Ration)..."
+          />
+          <button type="button" class="btn btn-secondary" id="clearSearchBtn">Clear</button>
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="filter-pill active" data-filter="all">All Sections</button>
+          <button type="button" class="filter-pill" data-filter="onlineCenter">Online Center</button>
+          <button type="button" class="filter-pill" data-filter="latestJobs">Latest Jobs</button>
+          <button type="button" class="filter-pill" data-filter="admitCard">Admit Card</button>
+          <button type="button" class="filter-pill" data-filter="results">Results</button>
+          <button type="button" class="filter-pill" data-filter="tutorials">Tutorials</button>
+        </div>
+      </section>
+      <div class="search-status" id="searchStatus"></div>
+
+      <!-- Quick Access Colorful Tiles -->
+      <section aria-label="Quick Online Center Tiles">
+        <div class="section-heading-bar">
+          <h2>Amit Tutorial — Quick Online Center Links</h2>
+          <button type="button" class="btn btn-primary btn-sm admin-only" id="editTilesBtn">+ Add / Edit Quick Tile</button>
+        </div>
+        <div class="quick-tiles-grid" id="quickTilesGrid"></div>
+      </section>
+
+      <!-- Row 1: Classic 3-Column Sarkari Result Boxes -->
+      <section class="portal-grid" aria-label="Primary Categories">
+        <article class="portal-box" id="sec-onlineCenter" data-section="onlineCenter">
+          <div class="portal-box-header">
+            <h3>Online Center Links</h3>
+            <button type="button" class="box-add-btn admin-only" data-add-section="onlineCenter">+ Paste Link</button>
+          </div>
+          <ul class="portal-list" id="list-onlineCenter"></ul>
+          <div class="portal-box-footer">
+            <span class="helper-text" id="count-onlineCenter">0 links</span>
+            <button type="button" class="view-more-btn" data-toggle-section="onlineCenter">View All</button>
+          </div>
+        </article>
+
+        <article class="portal-box" id="sec-latestJobs" data-section="latestJobs">
+          <div class="portal-box-header">
+            <h3>Latest Jobs / Forms</h3>
+            <button type="button" class="box-add-btn admin-only" data-add-section="latestJobs">+ Paste Link</button>
+          </div>
+          <ul class="portal-list" id="list-latestJobs"></ul>
+          <div class="portal-box-footer">
+            <span class="helper-text" id="count-latestJobs">0 links</span>
+            <button type="button" class="view-more-btn" data-toggle-section="latestJobs">View All</button>
+          </div>
+        </article>
+
+        <article class="portal-box" id="sec-admitCard" data-section="admitCard">
+          <div class="portal-box-header">
+            <h3>Admit Card</h3>
+            <button type="button" class="box-add-btn admin-only" data-add-section="admitCard">+ Paste Link</button>
+          </div>
+          <ul class="portal-list" id="list-admitCard"></ul>
+          <div class="portal-box-footer">
+            <span class="helper-text" id="count-admitCard">0 links</span>
+            <button type="button" class="view-more-btn" data-toggle-section="admitCard">View All</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Row 2: Results, Amit Tutorial Notes, Important Portals -->
+      <section class="portal-grid" aria-label="Secondary Categories">
+        <article class="portal-box" id="sec-results" data-section="results">
+          <div class="portal-box-header">
+            <h3>Results</h3>
+            <button type="button" class="box-add-btn admin-only" data-add-section="results">+ Paste Link</button>
+          </div>
+          <ul class="portal-list" id="list-results"></ul>
+          <div class="portal-box-footer">
+            <span class="helper-text" id="count-results">0 links</span>
+            <button type="button" class="view-more-btn" data-toggle-section="results">View All</button>
+          </div>
+        </article>
+
+        <article class="portal-box" id="sec-tutorials" data-section="tutorials">
+          <div class="portal-box-header">
+            <h3>Amit Tutorial &amp; Guides</h3>
+            <button type="button" class="box-add-btn admin-only" data-add-section="tutorials">+ Paste Link</button>
+          </div>
+          <ul class="portal-list" id="list-tutorials"></ul>
+          <div class="portal-box-footer">
+            <span class="helper-text" id="count-tutorials">0 links</span>
+            <button type="button" class="view-more-btn" data-toggle-section="tutorials">View All</button>
+          </div>
+        </article>
+
+        <article class="portal-box" id="sec-importantLinks" data-section="importantLinks">
+          <div class="portal-box-header">
+            <h3>Important Portals</h3>
+            <button type="button" class="box-add-btn admin-only" data-add-section="importantLinks">+ Paste Link</button>
+          </div>
+          <ul class="portal-list" id="list-importantLinks"></ul>
+          <div class="portal-box-footer">
+            <span class="helper-text" id="count-importantLinks">0 links</span>
+            <button type="button" class="view-more-btn" data-toggle-section="importantLinks">View All</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Info & Backup Strip -->
+      <section class="info-strip" aria-label="Center Information and Link Backup">
+        <div>
+          <h3>About Amit Tutorial &amp; Online Center</h3>
+          <p id="centerNoteText"></p>
+        </div>
+        <div class="info-strip-actions admin-only">
+          <button type="button" class="btn btn-primary" id="openBulkPasteBtn">Bulk Paste Multiple Links</button>
+          <button type="button" class="btn btn-secondary" id="exportDataJsBtn">Save Permanent data.js</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title" id="footerBrand">AMIT TUTORIAL — ONLINE SERVICE CENTER</div>
+          <div id="footerContact"></div>
+        </div>
+        <div class="header-btn-row">
+          <button type="button" class="btn btn-gold btn-sm guest-only" id="footerAdminLoginBtn">Admin Login</button>
+          <button type="button" class="btn btn-gold btn-sm admin-only" id="footerManageBtn">Manage Links &amp; Settings</button>
+          <button type="button" class="btn btn-outline-light btn-sm admin-only" id="resetDefaultBtn">Reset Default Links</button>
+        </div>
+      </div>
+      <p class="footer-note">
+        Disclaimer: Links on this portal direct to official government / exam websites or Amit Tutorial study guides for user convenience. Always verify details on the respective official portal.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Modal: Link & Portal Manager -->
+  <div class="modal-backdrop" id="managerModal" role="dialog" aria-modal="true" aria-labelledby="managerModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="managerModalTitle">Amit Tutorial — Paste &amp; Manage Online Center Links</h3>
+        <button type="button" class="modal-close" id="closeManagerModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-tab="single">Add Single Link</button>
+        <button type="button" class="modal-tab" data-tab="bulk">Bulk Paste Links</button>
+        <button type="button" class="modal-tab" data-tab="tiles">Quick Tiles</button>
+        <button type="button" class="modal-tab" data-tab="manage">Edit / Delete Links</button>
+        <button type="button" class="modal-tab" data-tab="settings">Center Settings &amp; Backup</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: Single Link -->
+        <div class="tab-panel active" id="tab-single">
+          <form id="singleLinkForm" class="form-grid">
+            <div class="form-group">
+              <label for="singleSection">Category Box</label>
+              <select id="singleSection" required>
+                <option value="onlineCenter">Online Center Links</option>
+                <option value="latestJobs">Latest Jobs / Forms</option>
+                <option value="admitCard">Admit Card</option>
+                <option value="results">Results</option>
+                <option value="tutorials">Amit Tutorial &amp; Guides</option>
+                <option value="importantLinks">Important Portals</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="singleBadge">Badge (Optional)</label>
+              <select id="singleBadge">
+                <option value="">None</option>
+                <option value="NEW">NEW</option>
+                <option value="LIVE">LIVE</option>
+                <option value="HOT">HOT</option>
+                <option value="GUIDE">GUIDE</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="singleTitle">Link Title</label>
+              <input type="text" id="singleTitle" placeholder="e.g. Bihar RTPS Caste Certificate Apply" required />
+            </div>
+            <div class="form-group full">
+              <label for="singleUrl">Website URL (Paste Link Here)</label>
+              <input type="text" id="singleUrl" placeholder="https://serviceonline.bihar.gov.in/" required />
+            </div>
+            <div class="form-group full">
+              <label for="singleNote">Short Description (Optional)</label>
+              <input type="text" id="singleNote" placeholder="e.g. Official RTPS portal for caste, income, residence" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Add Link to Portal</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: Bulk Paste -->
+        <div class="tab-panel" id="tab-bulk">
+          <form id="bulkLinkForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bulkSection">Target Category Box</label>
+                <select id="bulkSection" required>
+                  <option value="onlineCenter">Online Center Links</option>
+                  <option value="latestJobs">Latest Jobs / Forms</option>
+                  <option value="admitCard">Admit Card</option>
+                  <option value="results">Results</option>
+                  <option value="tutorials">Amit Tutorial &amp; Guides</option>
+                  <option value="importantLinks">Important Portals</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bulkBadge">Default Badge</label>
+                <select id="bulkBadge">
+                  <option value="">None</option>
+                  <option value="NEW">NEW</option>
+                  <option value="LIVE">LIVE</option>
+                  <option value="HOT">HOT</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bulkText">Paste Multiple Links (One Per Line)</label>
+              <textarea
+                id="bulkText"
+                placeholder="Format: Title | URL  (or just paste URLs directly)&#10;Examples:&#10;Bihar Board 10th Result | https://biharboardonline.bihar.gov.in/&#10;UP Scholarship Portal | https://scholarship.up.gov.in/&#10;https://sarathi.parivahan.gov.in/"
+                required
+              ></textarea>
+              <span class="helper-text">
+                Tip: Use <strong>Title | https://link.com</strong> per line, or paste raw URLs and titles will be generated automatically.
+              </span>
+            </div>
+            <button type="submit" class="btn btn-primary">Add All Pasted Links</button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Quick Tiles -->
+        <div class="tab-panel" id="tab-tiles">
+          <form id="tileForm" class="form-grid">
+            <div class="form-group">
+              <label for="tileTitle">Tile Title</label>
+              <input type="text" id="tileTitle" placeholder="e.g. Bihar RTPS" required />
+            </div>
+            <div class="form-group">
+              <label for="tileSubtitle">Short Subtitle</label>
+              <input type="text" id="tileSubtitle" placeholder="e.g. Caste / Income / Domicile" />
+            </div>
+            <div class="form-group">
+              <label for="tileUrl">Tile URL</label>
+              <input type="text" id="tileUrl" placeholder="https://serviceonline.bihar.gov.in/" required />
+            </div>
+            <div class="form-group">
+              <label for="tileColor">Box Color</label>
+              <select id="tileColor">
+                <option value="tile-crimson">Crimson Red</option>
+                <option value="tile-blue">Royal Blue</option>
+                <option value="tile-olive">Olive Green</option>
+                <option value="tile-orange">Orange</option>
+                <option value="tile-purple">Purple</option>
+                <option value="tile-teal">Teal</option>
+                <option value="tile-magenta">Magenta</option>
+                <option value="tile-green">Forest Green</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Add Quick Access Tile</button>
+            </div>
+          </form>
+          <hr />
+          <strong>Current Quick Tiles</strong>
+          <div class="manage-list" id="manageTilesList"></div>
+        </div>
+
+        <!-- Tab 4: Manage Existing Links -->
+        <div class="tab-panel" id="tab-manage">
+          <div class="form-group">
+            <label for="manageSectionSelect">Select Category to Edit / Delete Links</label>
+            <select id="manageSectionSelect">
+              <option value="onlineCenter">Online Center Links</option>
+              <option value="latestJobs">Latest Jobs / Forms</option>
+              <option value="admitCard">Admit Card</option>
+              <option value="results">Results</option>
+              <option value="tutorials">Amit Tutorial &amp; Guides</option>
+              <option value="importantLinks">Important Portals</option>
+            </select>
+          </div>
+          <div class="manage-list" id="manageLinksList"></div>
+        </div>
+
+        <!-- Tab 5: Center Settings & Backup -->
+        <div class="tab-panel" id="tab-settings">
+          <form id="siteSettingsForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="settingName">Website / Center Name</label>
+                <input type="text" id="settingName" required />
+              </div>
+              <div class="form-group">
+                <label for="settingShortCode">Logo Letters (2-3 chars)</label>
+                <input type="text" id="settingShortCode" maxlength="3" required />
+              </div>
+              <div class="form-group full">
+                <label for="settingTagline">Header Tagline</label>
+                <input type="text" id="settingTagline" required />
+              </div>
+              <div class="form-group full">
+                <label for="settingTicker">Scrolling Live Update Text</label>
+                <input type="text" id="settingTicker" required />
+              </div>
+              <div class="form-group full">
+                <label for="settingContact">Footer Contact / Timing Line</label>
+                <input type="text" id="settingContact" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Center Info</button>
+          </form>
+          <hr />
+          <form id="changePasswordForm">
+            <strong>Change Admin Password</strong>
+            <div class="form-grid" style="margin-top:8px;">
+              <div class="form-group">
+                <label for="currentAdminPassword">Current Password</label>
+                <input type="password" id="currentAdminPassword" required />
+              </div>
+              <div class="form-group">
+                <label for="newAdminPassword">New Password</label>
+                <input type="password" id="newAdminPassword" minlength="4" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Update Admin Password</button>
+          </form>
+          <hr />
+          <div class="header-btn-row">
+            <button type="button" class="btn btn-secondary" id="exportJsonBtn">Export Backup (.json)</button>
+            <button type="button" class="btn btn-secondary" id="importJsonTriggerBtn">Import Backup (.json)</button>
+            <button type="button" class="btn btn-primary" id="modalExportDataJsBtn">Download Permanent data.js</button>
+            <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+          </div>
+          <p class="helper-text" style="margin-top:8px;">
+            Links you paste are saved automatically in this browser. To share or keep your updated links permanently across all devices, click <strong>Download Permanent data.js</strong> and replace the existing <code>data.js</code> file in the project folder.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Login -->
+  <div class="modal-backdrop" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3 id="adminLoginTitle">Admin Login — Amit Tutorial</h3>
+        <button type="button" class="modal-close" id="closeAdminLoginModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUsername">Admin Username</label>
+            <input type="text" id="adminUsername" value="admin" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Admin Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter admin password" autocomplete="current-password" required />
+          </div>
+          <div class="login-error" id="adminLoginError"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Mode</button>
+          <p class="helper-text" style="margin-top:10px;">
+            Only Admin can add, paste, edit, or delete links.<br />
+            Default login: <strong>admin</strong> / <strong>amit123</strong> (you can change this after login in Settings).
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Guide / Checklist Viewer -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-card" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 id="guideModalTitle">Tutorial / Document Checklist</h3>
+        <button type="button" class="modal-close" id="closeGuideModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="guideModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
